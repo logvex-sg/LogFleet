@@ -1,0 +1,24 @@
+{
+  "tasks": [
+    {
+      "id": "survey",
+      "label": "Inspect build area",
+      "requires": ["survey"],
+      "priority": 10,
+      "timeoutMs": 60000,
+      "steps": [{"kind": "inspect", "point": [0, 64, 0]}]
+    },
+    {
+      "id": "deliver",
+      "label": "Deliver stone to site chest",
+      "requires": ["supply"],
+      "dependencies": ["survey"],
+      "timeoutMs": 300000,
+      "steps": [
+        {"kind": "stock", "item": "stone", "count": 16, "point": [1, 64, 1]},
+        {"kind": "withdraw", "item": "stone", "count": 16, "point": [1, 64, 1]},
+        {"kind": "deposit", "item": "stone", "count": 16, "point": [10, 64, 10]}
+      ]
+    }
+  ]
+}
