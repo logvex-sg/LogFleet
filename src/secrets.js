@@ -8,7 +8,7 @@ export function validatePassword(password) {
 }
 
 function attributes(profile) {
-  return ['application', 'blockfleet', 'account', profile.cache, 'host', profile.host, 'port', String(profile.port)];
+  return ['application', 'logfleet', 'account', profile.cache, 'host', profile.host, 'port', String(profile.port)];
 }
 
 export const keyring = {
@@ -20,7 +20,7 @@ export const keyring = {
     return validatePassword(result.stdout.trimEnd());
   },
   set(profile, password) {
-    const result = spawnSync('secret-tool', ['store', '--label=BlockFleet server login', ...attributes(profile)], {
+    const result = spawnSync('secret-tool', ['store', '--label=LogFleet server login', ...attributes(profile)], {
       input: password, encoding: 'utf8', timeout: 5000, stdio: ['pipe', 'ignore', 'ignore']
     });
     if (result.status !== 0) throw new Error('Linux keyring unavailable. Use session-only storage or install libsecret-tools and unlock your keyring.');

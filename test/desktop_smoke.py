@@ -24,8 +24,8 @@ def wait_for(root, condition, timeout=5):
 
 def main():
     with tempfile.TemporaryDirectory() as directory:
-        os.environ['BLOCKFLEET_HOME'] = directory
-        os.environ['BLOCKFLEET_MONITOR_LOG'] = str(Path(directory) / 'monitor.jsonl')
+        os.environ['LOGFLEET_HOME'] = directory
+        os.environ['LOGFLEET_MONITOR_LOG'] = str(Path(directory) / 'monitor.jsonl')
         root = tk.Tk()
         app = App(root)
         try:

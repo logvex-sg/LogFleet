@@ -1,12 +1,12 @@
-# BlockFleet 0.40.0
+# LogFleet 0.40.0
 
-BlockFleet is a local Minecraft fleet controller with a Python/Tkinter desktop and a Node.js/Mineflayer worker process. It runs bounded jobs and persistent missions for accounts and locations you control. The desktop has searchable multi-worker controls, mission and warehouse dashboards, construction import, travel controls, network diagnostics, and an event feed.
+LogFleet is a local Minecraft fleet controller with a Python/Tkinter desktop and a Node.js/Mineflayer worker process. It runs bounded jobs and persistent missions for accounts and locations you control. The desktop has searchable multi-worker controls, mission and warehouse dashboards, construction import, travel controls, network diagnostics, and an event feed.
 
 This release is usable for the supported workflows below. [Known limitations](#known-limitations) identify parts of the original 0.40.0 vision that are still unfinished. Confirm each destination server permits the accounts and automation you configure. Microsoft device approval and server verification remain manual.
 
 ## Install and start
 
-Requirements: Node.js 22.13 or newer, npm, Python 3 with Tkinter. On Debian, Ubuntu or Kali, install Tkinter with `sudo apt install python3-tk`. Optional keyring storage uses `libsecret-tools`; optional Ollama and Tor run as separate local services.
+Supported desktop systems: Linux (Debian, Ubuntu and Kali tested) and Windows 10/11 with Python Tkinter installed. macOS should run the Python/Tkinter interface, but has not been tested for this release. Node.js 22.13 or newer, npm, Python 3 and Tkinter are required on all systems. On Debian, Ubuntu or Kali, install Tkinter with `sudo apt install python3-tk`. Optional keyring storage uses `libsecret-tools`; optional Ollama and Tor run as separate local services.
 
 ```sh
 ./install.sh
@@ -14,7 +14,7 @@ Requirements: Node.js 22.13 or newer, npm, Python 3 with Tkinter. On Debian, Ubu
 ./start.sh
 ```
 
-`./install.sh` installs the locked Node dependencies. `./start.sh --cli` opens the command-line interface. `./update.sh` reinstalls dependencies after replacing the source. On Windows, install Node.js 22.13+ and Python 3 with Tkinter, run `npm ci` in the source directory, then run `python desktop.py`. The desktop controller and runtime data stay on your machine.
+`./install.sh` installs the locked Node dependencies. `./start.sh --cli` opens the command-line interface. `./update.sh` reinstalls dependencies after replacing the source. On Windows, install Node.js 22.13+ and Python 3 with Tkinter, open PowerShell in the extracted `LogFleet-0.40.0` folder, run `npm ci`, then run `python desktop.py`. The desktop controller and runtime data stay on your machine. Linux/macOS shell scripts are not required on Windows.
 
 ## Accounts and worker controls
 
@@ -54,11 +54,11 @@ Network mode is configured per offline profile: direct TCP, a no-auth SOCKS5 pro
 
 To run Tor on Debian or Kali, install the `tor` package using your system package manager and start its local SOCKS service. The listener must be on `127.0.0.1:9050` and reach `Bootstrapped 100% (done)` before selecting Tor in a profile. Tor can be slow or refused by the destination. The Tor setup timeout defaults to 60 seconds; direct and SOCKS5 default to 15 seconds. No identity rotation, ban evasion or verification bypass is provided.
 
-Ollama is optional. Set `BLOCKFLEET_OLLAMA_URL` to a local HTTP origin to change its port; remote model endpoints are rejected. The deterministic mission scheduler works without a model. AI drafts are validated structured proposals. AI chat, if enabled, is limited to approved participants and excludes credentials from prompts.
+Ollama is optional. Set `LOGFLEET_OLLAMA_URL` to a local HTTP origin to change its port; remote model endpoints are rejected. The deterministic mission scheduler works without a model. AI drafts are validated structured proposals. AI chat, if enabled, is limited to approved participants and excludes credentials from prompts.
 
 ## Data, maintenance and tests
 
-Profiles, authentication cache, mission and warehouse journals, and optional AI memory live under `BLOCKFLEET_HOME` or `~/.local/share/blockfleet-core`, outside the source directory. Stop BlockFleet before copying or restoring data. Use `./backup.sh /path/to/backup` and `./restore.sh /path/to/backup`. Legacy profile arrays migrate to a versioned file with a private `.v0.bak` backup. Keep the data directory private. Optional `BLOCKFLEET_MONITOR_LOG` writes local JSON action and status records without raw passwords or chat messages; it rotates at 5 MB to one `.1` backup.
+Profiles, authentication cache, mission and warehouse journals, and optional AI memory live under `LOGFLEET_HOME` or `~/.local/share/logfleet-core`, outside the source directory. Stop LogFleet before copying or restoring data. Use `./backup.sh /path/to/backup` and `./restore.sh /path/to/backup`. Legacy profile arrays migrate to a versioned file with a private `.v0.bak` backup. Keep the data directory private. Optional `LOGFLEET_MONITOR_LOG` writes local JSON action and status records without raw passwords or chat messages; it rotates at 5 MB to one `.1` backup.
 
 ```sh
 npm test
@@ -77,3 +77,4 @@ The Node suite includes scheduler, crash recovery, inventory and transport tests
 - Group Elytra travel, rocket resupply and Nether route profiles are not implemented. Flight remains heuristic and needs a permitted live server test.
 - The desktop has mission, stock, travel, network, AI and diagnostics controls, but it does not have every requested dedicated workspace or a graphical dependency editor.
 - Server-specific login, CAPTCHA handling, anticheat behavior, actual placement, container transfers and live flight have not been verified. Use the local test environment and your own permitted server before operational use.
+- `npm audit --omit=dev` reports a moderate transitive `uuid` advisory through Minecraft authentication/protocol dependencies; it reports no high or critical findings. The affected API methods and patched versions are described in the [upstream advisory](https://github.com/advisories/GHSA-w5hq-g745-h8pq). A dependency override has not been applied without Microsoft authentication compatibility testing.

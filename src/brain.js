@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { chmodSync } from 'node:fs';
 
 export function ollamaEndpoint(path = '/api/generate') {
-  const base = process.env.BLOCKFLEET_OLLAMA_URL || 'http://127.0.0.1:11434';
+  const base = process.env.LOGFLEET_OLLAMA_URL || 'http://127.0.0.1:11434';
   const url = new URL(base);
   if (url.protocol !== 'http:' || !['127.0.0.1','localhost','[::1]'].includes(url.hostname) || url.username || url.password || url.pathname !== '/' || url.search || url.hash) throw new Error('Ollama endpoint must be a local HTTP origin');
   return url.origin + path;

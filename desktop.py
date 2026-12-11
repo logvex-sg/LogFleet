@@ -42,12 +42,12 @@ class App:
         self.buttons = {}
         self.monitor_states = {}
         self.monitor_file = None
-        self.monitor_path = os.environ.get('BLOCKFLEET_MONITOR_LOG')
+        self.monitor_path = os.environ.get('LOGFLEET_MONITOR_LOG')
         if self.monitor_path:
             self.monitor_file = os.fdopen(os.open(self.monitor_path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600), 'a', buffering=1)
             os.chmod(self.monitor_path, 0o600)
             self.monitor('desktop', state='started')
-        root.title('BlockFleet 0.40.0 · Fleet Operations')
+        root.title('LogFleet 0.40.0 · Fleet Operations')
         root.geometry(f'{min(1380, root.winfo_screenwidth())}x{min(820, root.winfo_screenheight())}')
         root.minsize(1100, 650)
         root.protocol('WM_DELETE_WINDOW', self.close)
@@ -98,7 +98,7 @@ class App:
         frame.pack(fill='both', expand=True)
         header = ttk.Frame(frame)
         header.pack(fill='x', pady=(0, 6))
-        ttk.Label(header, text='BlockFleet', style='Title.TLabel').pack(side='left')
+        ttk.Label(header, text='LogFleet', style='Title.TLabel').pack(side='left')
         self.summary = tk.StringVar(value='Starting')
         self.header_buttons = []
         ttk.Label(header, textvariable=self.summary, style='Summary.TLabel').pack(side='left', padx=18)
@@ -291,7 +291,7 @@ class App:
         if not name:
             return
         if self.rows[name]['state'] != 'offline':
-            messagebox.showerror('BlockFleet', 'Disconnect the worker before changing transport.')
+            messagebox.showerror('LogFleet', 'Disconnect the worker before changing transport.')
             return
         existing = self.rows[name].get('network', {})
         dialog = tk.Toplevel(self.root)
@@ -324,7 +324,7 @@ class App:
                 self.send('network-set', name=name, network=network)
                 dialog.destroy()
             except ValueError:
-                messagebox.showerror('BlockFleet', 'Enter numeric port and timeout.')
+                messagebox.showerror('LogFleet', 'Enter numeric port and timeout.')
         ttk.Button(frame,text='Save',command=save).grid(row=5,column=1,sticky='e',pady=5)
 
     def copy_connection(self):
@@ -416,7 +416,7 @@ class App:
         try:
             point = [int(value) for value in self.storage_point.get().split()]
         except ValueError:
-            messagebox.showerror('BlockFleet', 'Enter integer X Y Z coordinates.')
+            messagebox.showerror('LogFleet', 'Enter integer X Y Z coordinates.')
             return
         if name:
             self.send('warehouse-location', worker=name, label=self.storage_label.get(), point=point)
@@ -425,14 +425,14 @@ class App:
         try:
             count = int(self.storage_count.get())
         except ValueError:
-            messagebox.showerror('BlockFleet', 'Enter an integer item count.')
+            messagebox.showerror('LogFleet', 'Enter an integer item count.')
             return
         self.send('warehouse-request', permission=True, source=self.storage_source.get(),
                   destination=self.storage_destination.get(), item=self.storage_item.get(), count=count)
 
     def review_warehouse(self):
         selection = self.warehouse_tree.selection()
-        if selection and messagebox.askyesno('BlockFleet', 'Skip after inspecting both containers and worker inventory?'):
+        if selection and messagebox.askyesno('LogFleet', 'Skip after inspecting both containers and worker inventory?'):
             self.send('warehouse-review', requestId=selection[0])
 
     def render_warehouse(self, data):
@@ -464,7 +464,7 @@ class App:
         if not names or not self.controller_ready:
             return
         if action == 'goto':
-            if not messagebox.askyesno('BlockFleet', 'Confirm group travel is permitted at the selected coordinates.'):
+            if not messagebox.askyesno('LogFleet', 'Confirm group travel is permitted at the selected coordinates.'):
                 return
             data = {axis: entry.get().strip() for axis, entry in self.coords.items()}
             self.send('bulk-goto', names=names, permission=True, spacing=3, **data)
@@ -493,7 +493,7 @@ class App:
             ttk.Label(frame, text=('Connect the Microsoft account to receive a device code.' if data.get('auth') == 'microsoft'
                                    else 'This profile uses server login. Follow the server’s own verification instructions.'),
                       wraplength=410, justify='left').pack(anchor='w', pady=8)
-        ttk.Label(frame, text='Complete any server CAPTCHA in the server’s own verification flow. BlockFleet cannot solve or bypass it.',
+        ttk.Label(frame, text='Complete any server CAPTCHA in the server’s own verification flow. LogFleet cannot solve or bypass it.',
                   wraplength=410, justify='left').pack(anchor='w', pady=8)
         ttk.Button(frame, text='Close', command=dialog.destroy).pack(anchor='e')
 
@@ -588,7 +588,7 @@ class App:
     def propose_mission(self):
         workers = list(self.tree.selection())
         if not workers:
-            messagebox.showerror('BlockFleet', 'Select workers first.')
+            messagebox.showerror('LogFleet', 'Select workers first.')
             return
         objective = simpledialog.askstring('Mission draft', 'Describe an authorized objective:', parent=self.root)
         if objective:
@@ -615,18 +615,18 @@ class App:
                 self.mission_task_tree.insert('', 'end', iid=str(i), values=(task.get('id', f'task-{i+1}'), action,
                     str(point), ', '.join(task.get('dependencies', []))))
         except (OSError, ValueError, TypeError, KeyError) as error:
-            messagebox.showerror('BlockFleet', str(error))
+            messagebox.showerror('LogFleet', str(error))
 
     def save_mission_template(self):
         if not self.mission_tasks:
-            messagebox.showerror('BlockFleet', 'Add task stages before saving a template.')
+            messagebox.showerror('LogFleet', 'Add task stages before saving a template.')
             return
         path = filedialog.asksaveasfilename(defaultextension='.json', filetypes=[('Mission template', '*.json')])
         if path:
             try:
                 Path(path).write_text(json.dumps({'tasks': self.mission_tasks}, indent=2) + '\n', encoding='utf-8')
             except OSError as error:
-                messagebox.showerror('BlockFleet', str(error))
+                messagebox.showerror('LogFleet', str(error))
 
     def add_mission_task(self):
         kind = self.mission_kind.get()
@@ -634,7 +634,7 @@ class App:
             priority = int(self.mission_priority.get())
             timeout = int(self.mission_timeout.get())
         except ValueError:
-            messagebox.showerror('BlockFleet', 'Priority and timeout must be integers.')
+            messagebox.showerror('LogFleet', 'Priority and timeout must be integers.')
             return
         task = {'id': f'task-{len(self.mission_tasks)+1}',
                 'priority': priority, 'timeoutMs': timeout,
@@ -646,10 +646,10 @@ class App:
             try:
                 count = int(self.mission_count.get())
             except ValueError:
-                messagebox.showerror('BlockFleet', 'Delivery count must be an integer.')
+                messagebox.showerror('LogFleet', 'Delivery count must be an integer.')
                 return
             if not 1 <= count <= 64 or not self.mission_source.get().strip() or not self.mission_destination.get().strip() or not item:
-                messagebox.showerror('BlockFleet', 'Enter source, destination, item and count (1–64).')
+                messagebox.showerror('LogFleet', 'Enter source, destination, item and count (1–64).')
                 return
             task['delivery'] = {'source':self.mission_source.get().strip(),
                                 'destination':self.mission_destination.get().strip(), 'item':item, 'count':count}
@@ -666,7 +666,7 @@ class App:
     def create_mission(self):
         workers = list(self.tree.selection())
         if not workers or not self.mission_tasks:
-            messagebox.showerror('BlockFleet', 'Select workers and add at least one task stage.')
+            messagebox.showerror('LogFleet', 'Select workers and add at least one task stage.')
             return
         self.send('mission-engine-create', permission=True, label='Fleet mission', workers=workers, tasks=self.mission_tasks)
 
@@ -681,7 +681,7 @@ class App:
             return
         mission = self.mission_rows[selection[0]]
         task = next((task for task in mission['tasks'] if task['state'] == 'attention'), None)
-        if task and messagebox.askyesno('BlockFleet', f'Skip {task["id"]} after inspecting its saved job and inventory?'):
+        if task and messagebox.askyesno('LogFleet', f'Skip {task["id"]} after inspecting its saved job and inventory?'):
             self.send('mission-engine-review', missionId=selection[0], taskId=task['id'])
 
     def render_missions(self, missions):
@@ -716,7 +716,7 @@ class App:
         def date(value):
             return time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(value / 1000)) if value else '—'
         completed = sum(task['state'] == 'completed' for task in mission['tasks'])
-        lines = ['BlockFleet mission report', f"Mission: {mission['label']} ({mission['id']})",
+        lines = ['LogFleet mission report', f"Mission: {mission['label']} ({mission['id']})",
                  f"State: {mission['state']}", f"Created: {date(mission.get('created'))}",
                  f"Started: {date(mission.get('started'))}", f"Finished: {date(mission.get('finished'))}",
                  f"Workers: {', '.join(mission['workers'])}", f"Stages: {completed}/{len(mission['tasks'])} completed", '']
@@ -1025,7 +1025,7 @@ class App:
         name = self.selected()
         if not name or str(self.buttons[action]['state']) == 'disabled':
             return
-        if action in ('remove', 'reset', 'jobs-archive') and not messagebox.askyesno('BlockFleet',
+        if action in ('remove', 'reset', 'jobs-archive') and not messagebox.askyesno('LogFleet',
                 'Archive the saved job after inspecting its inventory and world effects?' if action == 'jobs-archive' else f'{action.capitalize()} {name}?'):
             return
         if action in ('password', 'login'):
@@ -1456,7 +1456,7 @@ class App:
 
         def start():
             if not permission.get() or not opponents.get().strip():
-                messagebox.showerror('BlockFleet', 'Confirm permission and enter opponents.', parent=dialog)
+                messagebox.showerror('LogFleet', 'Confirm permission and enter opponents.', parent=dialog)
                 return
             data = dict(name=name, opponents=opponents.get(), supply=supply.get(), permission=True, ai=ai.get(), model=model.get())
             if fly_first.get():
@@ -1574,7 +1574,7 @@ class App:
                     self.action_status.set(str(event['error'])[:100])
                     self.log(event['error'])
                     if action not in ('list', 'telemetry', 'workforce-list', 'mission-engine-list', 'warehouse-list'):
-                        messagebox.showerror('BlockFleet', event['error'])
+                        messagebox.showerror('LogFleet', event['error'])
                 elif action == 'list':
                     self.refresh(event['data'])
                 elif action.startswith('warehouse-'):

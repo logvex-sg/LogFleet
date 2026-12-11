@@ -1,5 +1,5 @@
 {
-  "name": "blockfleet-core",
+  "name": "logfleet-core",
   "version": "0.40.0",
   "private": true,
   "type": "module",

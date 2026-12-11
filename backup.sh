@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-source_dir="${BLOCKFLEET_HOME:-$HOME/.local/share/blockfleet-core}"
+source_dir="${LOGFLEET_HOME:-$HOME/.local/share/logfleet-core}"
 destination="${1:-}"
 if [[ -z "$destination" ]]; then echo 'Usage: ./backup.sh DESTINATION_DIRECTORY' >&2; exit 1; fi
 if [[ ! -d "$source_dir" ]]; then echo "Data directory missing: $source_dir" >&2; exit 1; fi

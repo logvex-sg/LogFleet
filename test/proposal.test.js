@@ -32,14 +32,14 @@ test('AI proposal rejects unsupported actions and secret input', async t=>{
 
 test('Ollama endpoint accepts a custom local port and rejects remote hosts', async () => {
   const { ollamaEndpoint }=await import('../src/brain.js');
-  const previous=process.env.BLOCKFLEET_OLLAMA_URL;
+  const previous=process.env.LOGFLEET_OLLAMA_URL;
   try {
-    process.env.BLOCKFLEET_OLLAMA_URL='http://127.0.0.1:11500';
+    process.env.LOGFLEET_OLLAMA_URL='http://127.0.0.1:11500';
     assert.equal(ollamaEndpoint(), 'http://127.0.0.1:11500/api/generate');
-    process.env.BLOCKFLEET_OLLAMA_URL='http://example.com:11434';
+    process.env.LOGFLEET_OLLAMA_URL='http://example.com:11434';
     assert.throws(()=>ollamaEndpoint(),/local HTTP origin/);
   } finally {
-    if (previous === undefined) delete process.env.BLOCKFLEET_OLLAMA_URL;
-    else process.env.BLOCKFLEET_OLLAMA_URL=previous;
+    if (previous === undefined) delete process.env.LOGFLEET_OLLAMA_URL;
+    else process.env.LOGFLEET_OLLAMA_URL=previous;
   }
 });

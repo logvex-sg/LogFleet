@@ -195,7 +195,7 @@ export function dispatch(profiles, fleet, request) {
 function main() {
   process.umask(0o077);
   const send = message => process.stdout.write(JSON.stringify(message) + '\n');
-  const dir = process.env.BLOCKFLEET_HOME || join(homedir(), '.local', 'share', 'blockfleet-core');
+  const dir = process.env.LOGFLEET_HOME || join(homedir(), '.local', 'share', 'logfleet-core');
   const profiles = new Profiles(dir);
   const fleet = new Fleet(profiles, minecraft, message => send({ event: 'log', message }));
   const rl = createInterface({ input: process.stdin, terminal: false });

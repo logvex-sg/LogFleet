@@ -155,7 +155,7 @@ function main() {
     throw new Error('Unknown option');
   }
 
-  const dir = process.env.BLOCKFLEET_HOME || join(homedir(), '.local', 'share', 'blockfleet-core');
+  const dir = process.env.LOGFLEET_HOME || join(homedir(), '.local', 'share', 'logfleet-core');
   const profiles = new Profiles(dir);
   const fleet = new Fleet(profiles, minecraft);
   const rl = createInterface({
