@@ -78,5 +78,5 @@ The Node suite includes scheduler, crash recovery, inventory and transport tests
 - Automatic equipment policies, regear from storage, death recovery, shulker packing, stock forecasting and dynamic construction replenishment are not implemented.
 - Group Elytra travel, rocket resupply and Nether route profiles are not implemented. Flight remains heuristic and needs a permitted live server test.
 - The desktop has mission, stock, travel, network, AI and diagnostics controls, but it does not have every requested dedicated workspace or a graphical dependency editor.
-- Server-specific login, CAPTCHA handling, anticheat behavior, actual placement, container transfers and live flight have not been verified. Use the local test environment and your own permitted server before operational use.
+- Server-specific login, CAPTCHA handling, anticheat behavior, actual placement, container transfers and live flight have not been verified.
 - `npm audit --omit=dev` reports a moderate transitive `uuid` advisory through Minecraft authentication/protocol dependencies; it reports no high or critical findings. The affected API methods and patched versions are described in the [upstream advisory](https://github.com/advisories/GHSA-w5hq-g745-h8pq). A dependency override has not been applied without Microsoft authentication compatibility testing.
