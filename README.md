@@ -16,6 +16,8 @@ Supported desktop systems: Linux (Debian, Ubuntu and Kali tested) and Windows 10
 
 `./install.sh` installs the locked Node dependencies. `./start.sh --cli` opens the command-line interface. `./update.sh` reinstalls dependencies after replacing the source. On Windows, install Node.js 22.13+ and Python 3 with Tkinter, open PowerShell in the extracted `LogFleet-0.40.0` folder, run `npm ci`, then run `python desktop.py`. The desktop controller and runtime data stay on your machine. Linux/macOS shell scripts are not required on Windows.
 
+For detailed first-time installation, upgrades, backups, and troubleshooting on each operating system, see [INSTALL.md](INSTALL.md). LogFleet is distributed under the [MIT License](LICENSE).
+
 ## Accounts and worker controls
 
 Add a profile with its Minecraft hostname, port, authentication mode and version. Microsoft authentication requests a device code; approve the verified account before it joins. Offline-mode server passwords can be kept for the session or in the operating-system keyring. Passwords and authentication caches are not stored in source files or sent to Ollama.
